@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop - Give all you need</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="hero-banner">
+    <img 
+      src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=80" 
+      alt="Workspace desk setup" 
+      class="hero-bg"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="hero-overlay"></div>
+    <h1 class="hero-title">Shop</h1>
+  </header>
+
+  <!-- Main Content Sheet -->
+  <main class="main-wrapper">
+    <div class="container">
+      
+      <!-- Top Bar (Title + Disabled Search) -->
+      <div class="top-bar">
+        <h2 class="section-heading">Give all you need</h2>
+        <div class="search-box disabled-control" aria-disabled="true">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Search products..." disabled />
+        </div>
+      </div>
+
+      <!-- Shop Layout (Sidebar + Products) -->
+      <div class="shop-layout">
+        
+        <!-- Sidebar / Filter Section -->
+        <aside class="sidebar">
+          <div class="category-section">
+            <h3 class="sidebar-title">Category</h3>
+            <ul class="category-list" id="categoryList">
+              <li class="category-item" data-filter="all">
+                <span class="cat-name">All products</span>
+                <span class="cat-count">23</span>
+              </li>
+              <li class="category-item" data-filter="Watches">
+                <span class="cat-name">Watches</span>
+                <span class="cat-count">5</span>
+              </li>
+              <li class="category-item" data-filter="Audio">
+                <span class="cat-name">Audio</span>
+                <span class="cat-count">9</span>
+              </li>
+              <li class="category-item" data-filter="Phones">
+                <span class="cat-name">Phones</span>
+                <span class="cat-count">3</span>
+              </li>
+              <li class="category-item" data-filter="Cameras">
+                <span class="cat-name">Cameras</span>
+                <span class="cat-count">2</span>
+              </li>
+              <li class="category-item" data-filter="Accessories">
+                <span class="cat-name">Accessories</span>
+                <span class="cat-count">4</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="price-section">
+            <h3 class="sidebar-title">Max price</h3>
+            <div class="price-labels">
+              <span>$0</span>
+              <span id="priceValue">$900</span>
+            </div>
+            <input 
+              type="range" 
+              id="priceRange" 
+              class="price-slider" 
+              min="0" 
+              max="900" 
+              value="900" 
+              step="10"
+            />
+          </div>
+        </aside>
+
+        <!-- Products Area -->
+        <section class="products-area">
+          <div class="products-header">
+            <p class="showing-text" id="showingText">Showing 23 products</p>
+            <div class="sort-btn disabled-control" aria-disabled="true">
+              <span>Sort: Featured</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Products Flexbox Grid -->
+          <div class="products-grid" id="productsGrid">
+            
+            <!-- Product 1 -->
+            <article class="product-card" data-category="Watches" data-price="199" data-rate="4.9" data-name="Pulse Ultra Smartwatch">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Watches</span>
+                <div class="card-image-box">
+                  <span class="badge-new">New</span>
+                  <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&h=600&q=80" alt="Pulse Ultra Smartwatch" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Pulse Ultra Smartwatch</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.9 <span class="reviews">(1.4k reviews)</span></span>
+                  <span class="price">$199</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card" data-category="Watches" data-price="149" data-rate="4.7" data-name="Pulse Active Band">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Watches</span>
+                <div class="card-image-box">
+                  <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&h=600&q=80" alt="Pulse Active Band" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Pulse Active Band</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.7 <span class="reviews">(980 reviews)</span></span>
+                  <span class="price">$149</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card" data-category="Watches" data-price="129" data-rate="4.6" data-name="Pulse Sport Edition">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Watches</span>
+                <div class="card-image-box">
+                  <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&h=600&q=80" alt="Pulse Sport Edition" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Pulse Sport Edition</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.6 <span class="reviews">(640 reviews)</span></span>
+                  <span class="price">$129</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card" data-category="Watches" data-price="119" data-rate="4.5" data-name="Aura Minimal Watch">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Watches</span>
+                <div class="card-image-box">
+                  <span class="badge-new">New</span>
+                  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&h=600&q=80" alt="Aura Minimal Watch" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Aura Minimal Watch</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.5 <span class="reviews">(420 reviews)</span></span>
+                  <span class="price">$119</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="product-card" data-category="Watches" data-price="169" data-rate="4.8" data-name="Pulse Rugged">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Watches</span>
+                <div class="card-image-box">
+                  <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=600&h=600&q=80" alt="Pulse Rugged" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Pulse Rugged</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.8 <span class="reviews">(760 reviews)</span></span>
+                  <span class="price">$169</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article class="product-card" data-category="Audio" data-price="89" data-rate="4.7" data-name="Studio Pro Headphones">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Audio</span>
+                <div class="card-image-box">
+                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&h=600&q=80" alt="Studio Pro Headphones" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Studio Pro Headphones</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.7 <span class="reviews">(1.1k reviews)</span></span>
+                  <span class="price">$89</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 7 -->
+            <article class="product-card" data-category="Phones" data-price="799" data-rate="4.9" data-name="Nova X Pro Smartphone">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Phones</span>
+                <div class="card-image-box">
+                  <span class="badge-new">New</span>
+                  <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&h=600&q=80" alt="Nova X Pro Smartphone" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Nova X Pro Smartphone</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.9 <span class="reviews">(2.1k reviews)</span></span>
+                  <span class="price">$799</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 8 -->
+            <article class="product-card" data-category="Cameras" data-price="650" data-rate="4.8" data-name="Lumix Retro Mirrorless">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Cameras</span>
+                <div class="card-image-box">
+                  <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&h=600&q=80" alt="Lumix Retro Mirrorless" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">Lumix Retro Mirrorless</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.8 <span class="reviews">(530 reviews)</span></span>
+                  <span class="price">$650</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 9 -->
+            <article class="product-card" data-category="Accessories" data-price="59" data-rate="4.6" data-name="MagSafe Fast Charger">
+              <div class="card-media-wrapper">
+                <span class="badge-cat">Accessories</span>
+                <div class="card-image-box">
+                  <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&h=600&q=80" alt="MagSafe Fast Charger" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div class="card-info">
+                <h4 class="product-title">MagSafe Fast Charger</h4>
+                <div class="product-meta">
+                  <span class="rating"><span class="star">★</span> 4.6 <span class="reviews">(310 reviews)</span></span>
+                  <span class="price">$59</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-white">Add to Cart</button>
+                  <button type="button" class="btn btn-black">View</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
